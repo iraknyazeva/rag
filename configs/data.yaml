@@ -1,0 +1,5 @@
+articles_path: "data/articles.json"
+questions_path: "data/questions.json"
+ground_truth_path: "data/ground_truth.json"
+
+seed: 42
