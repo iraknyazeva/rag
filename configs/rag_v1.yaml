@@ -1,0 +1,13 @@
+chuncking:
+  chunk_size: 450
+  overlap: 100
+
+embeddings:
+  model: "microsoft/harrier-oss-v1-270m"
+  device: cuda
+  normalize_embeddings: True
+  query_prompt: "web_search_query"
+
+retriever:
+  search_type: "similarity"
+  top_k: 3

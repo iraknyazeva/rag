@@ -8,3 +8,10 @@ rouge-score
 groq
 python-dotenv
 click
+langchain
+langchain-core
+langchain-text-splitters
+langchain-huggingface
+sentence-transformers
+qdrant-client
+langchain-qdrant
