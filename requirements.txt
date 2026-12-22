@@ -3,3 +3,8 @@ pyyaml
 torch
 vllm
 transformers
+sacrebleu
+rouge-score
+groq
+python-dotenv
+click
