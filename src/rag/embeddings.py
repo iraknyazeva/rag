@@ -12,7 +12,7 @@ def load_embeddings(device, model_name, normalize_embeddings, query_prompt):
     },
     query_encode_kwargs = {
       'normalize_embeddings': normalize_embeddings,
-      'query_prompt': query_prompt
+      'prompt_name': query_prompt
     }
   )
 

@@ -8,8 +8,8 @@ def prepare_documents(articles):
     document = Document(
       page_content=article['text'],
       metadata = {
-        'title' : articles['title'], 
-        'id' : articles['id']
+        'title' : article['title'], 
+        'id' : article['id']
       }
     )
 

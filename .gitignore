@@ -225,4 +225,8 @@ __marimo__/
 # data
 /data/
 
+# vector store 
+/indexes/
+
+.csv
 

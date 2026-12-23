@@ -2,11 +2,9 @@ import json
 import pandas as pd
 
 def load_articles(path):
-  with open(path) as f:
-    articles = pd.DataFrame(json.load(path))
+    return pd.read_json(path)
 
-    return articles
-
+    
 def load_test_data(questions_path, ground_truth_path):
     with open(questions_path) as f:
         questions = pd.DataFrame(json.load(f))
