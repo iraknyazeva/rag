@@ -1,0 +1,33 @@
+chunking:
+  chunk_size: 250
+  overlap: 50
+
+embeddings:
+  model: "microsoft/harrier-oss-v1-270m"
+  device: cuda
+  normalize_embeddings: True
+  query_prompt: "web_search_query"
+
+retriever:
+  search_type: "similarity"
+  top_k: 2
+
+vector_store:
+  path: "indexes/qdrant"
+  collection_name: "rag_v1"
+
+system_prompt: >
+  Ты — ассистент, отвечающий на вопросы пользователя.
+  Отвечай на русском языке, кратко.
+  Используй только информацию из предоставленного контекста.
+  Не добавляй информацию от себя.
+  Если контекст не содержит ответа, сообщи об этом.
+
+user_prompt: |
+  Контекст:
+  {context}
+
+  Вопрос:
+  {question}
+
+output_path: "rag_v1.csv"

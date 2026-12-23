@@ -4,16 +4,20 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import yaml
+import click
+
 from src.data.load_data import load_articles
 from src.rag.chunking import prepare_documents, split_documents
 from src.rag.embeddings import load_embeddings
 from src.rag.vector_store import vector_store
 
-def main():
+@click.command()
+@click.option('--config', required=True)
+def main(config):
   with open('configs/data.yaml') as f:
     cfg = yaml.safe_load(f)
 
-  with open('configs/rag_v1.yaml') as f:
+  with open(config) as f:
     rag_cfg = yaml.safe_load(f)
 
   articles = load_articles(cfg['articles_path'])

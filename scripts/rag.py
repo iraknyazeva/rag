@@ -5,6 +5,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import yaml
 from vllm import LLM, SamplingParams
+import click
 
 from src.data.load_data import load_test_data
 from src.rag.embeddings import load_embeddings
@@ -49,14 +50,16 @@ def build_messages(contexts, questions, cfg):
 
   return messages
 
-def main():
+@click.command()
+@click.option('--config', required=True)
+def main(config):
   with open('configs/data.yaml') as f:
     cfg = yaml.safe_load(f)
 
   with open('configs/baseline_llm.yaml') as f:
     llm_cfg = yaml.safe_load(f)
   
-  with open('configs/rag_v1.yaml') as f:
+  with open(config) as f:
     rag_cfg = yaml.safe_load(f)
 
   test_df = load_test_data(

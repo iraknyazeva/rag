@@ -11,22 +11,26 @@ import yaml
 from dotenv import load_dotenv
 from groq import Groq
 
-def parse_scores(response):
+def parse_scores(response, metrics):
     scores = {}
 
-    for key in ['Correctness', 'Completeness', 'Relevance', 'Conciseness', 'Overall']:
-        match = re.search(rf'{key}:\s*(\d)', response)
+    for key in metrics:
+        match = re.search(
+            rf'^{key}:\s*([1-5])\s*$',
+            response,
+            re.MULTILINE
+        )
         scores[key] = int(match.group(1)) if match else None
 
     return scores
 
-
-def evaluate_answer(client, cfg, question, reference, prediction):
+def evaluate_answer(client, cfg, question, reference, prediction, context=''):
 
     prompt = cfg['user_prompt'].format(
         question=question,
         reference=reference,
-        prediction=prediction
+        prediction=prediction,
+        context=context
     )
 
     response = client.chat.completions.create(
@@ -44,9 +48,9 @@ def evaluate_answer(client, cfg, question, reference, prediction):
 
 @click.command()
 @click.option('--input-path', required=True)
-def main(input_path):
-
-    with open('configs/llm_as_a_judge.yaml', encoding='utf-8') as f:
+@click.option('--config', required=True)
+def main(input_path, config):
+    with open(config) as f:
         cfg = yaml.safe_load(f)
 
     load_dotenv()
@@ -67,14 +71,14 @@ def main(input_path):
             row['prediction']
         )
 
-        scores = parse_scores(response)
+        scores = parse_scores(response, cfg['metrics'])
         scores['judge_response'] = response
         results.append(scores)
 
     # объединение предсказаний и оценок
     scores_df = pd.DataFrame(results)
     df = pd.concat([df, scores_df], axis=1)
-    df.to_csv('baseline_judge.csv', index=False)
+    df.to_csv(cfg['output_path'])
 
     # средние оценки
     print(scores_df.drop(columns='judge_response').mean().round(2))

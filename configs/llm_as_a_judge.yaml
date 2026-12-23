@@ -2,6 +2,13 @@ model: "openai/gpt-oss-120b"
 temperature: 0.0
 max_tokens: 1024
 
+metrics:
+  - Correctness
+  - Completeness
+  - Relevance
+  - Conciseness
+  - Overall
+
 system_prompt: |
   Ты — эксперт по оценке качества ответов на вопросы.
 
@@ -43,6 +50,8 @@ user_prompt: |
   Эталонный ответ:
   {reference}
 
+  Контекст:
+  {context}
+
   Ответ модели:
   {prediction}
-

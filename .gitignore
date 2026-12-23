@@ -228,5 +228,5 @@ __marimo__/
 # vector store 
 /indexes/
 
-.csv
+*.csv
 
