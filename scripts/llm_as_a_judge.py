@@ -2,6 +2,7 @@ import os
 import re
 from pathlib import Path
 import sys
+import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -63,17 +64,28 @@ def main(input_path, config):
 
     # оценка ответов
     for i, row in df.iterrows():
-        response = evaluate_answer(
-            client,
-            cfg,
-            row['question'],
-            row['answer'],
-            row['prediction']
-        )
+      if '{context}' in cfg['user_prompt']:
+          response = evaluate_answer(
+              client,
+              cfg,
+              row['question'],
+              row['answer'],
+              row['prediction'],
+              row['context']
+          )
+      else:
+          response = evaluate_answer(
+              client,
+              cfg,
+              row['question'],
+              row['answer'],
+              row['prediction']
+          )
 
-        scores = parse_scores(response, cfg['metrics'])
-        scores['judge_response'] = response
-        results.append(scores)
+      scores = parse_scores(response, cfg['metrics'])
+      scores['judge_response'] = response
+      results.append(scores)
+      time.sleep(10)
 
     # объединение предсказаний и оценок
     scores_df = pd.DataFrame(results)

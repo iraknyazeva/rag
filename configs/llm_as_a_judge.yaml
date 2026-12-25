@@ -50,8 +50,7 @@ user_prompt: |
   Эталонный ответ:
   {reference}
 
-  Контекст:
-  {context}
-
   Ответ модели:
   {prediction}
+
+output_path: "results_baseline.csv"
