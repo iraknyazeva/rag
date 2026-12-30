@@ -1,0 +1,14 @@
+model:
+  name: "Qwen/Qwen2.5-0.5B-Instruct"
+  dtype: "float16"
+
+generation:
+  temperature: 0.0
+  max_tokens: 128
+
+system_prompt: >
+  Ты — ассистент, отвечающий на вопросы пользователя.
+  Отвечай на русском языке, кратко. 
+  Если не знаешь ответа, скажи об этом.
+
+output_path: "baseline_llm.csv"
